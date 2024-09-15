@@ -1,0 +1,44 @@
+<mat-table #table [dataSource]="dataSource">
+
+    <!-- Position Column -->
+    <ng-container matColumnDef="Hour">
+      <mat-header-cell *matHeaderCellDef> Hour </mat-header-cell>
+      <mat-cell *matCellDef="let element"> {{element.hour}} </mat-cell>
+    </ng-container>
+
+    <!-- Name Column -->
+    <ng-container matColumnDef="Monday">
+      <mat-header-cell *matHeaderCellDef> Monday </mat-header-cell>
+      <mat-cell *matCellDef="let element"> {{element.monday}} </mat-cell>
+    </ng-container>
+
+    <!-- Weight Column -->
+    <ng-container matColumnDef="Tuesday">
+      <mat-header-cell *matHeaderCellDef> Tuesday </mat-header-cell>
+      <mat-cell *matCellDef="let element"> {{element.tuesday}} </mat-cell>
+    </ng-container>
+
+    <!-- Symbol Column -->
+    <ng-container matColumnDef="Wednesday">
+      <mat-header-cell *matHeaderCellDef> Wednesday </mat-header-cell>
+      <mat-cell *matCellDef="let element"> {{element.wednesday}} </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="Thursday">
+      <mat-header-cell *matHeaderCellDef> Thursday </mat-header-cell>
+      <mat-cell *matCellDef="let element"> {{element.thursday}} </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="Friday">
+      <mat-header-cell *matHeaderCellDef> Friday </mat-header-cell>
+      <mat-cell *matCellDef="let element"> {{element.friday}} </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="Saturday">
+      <mat-header-cell *matHeaderCellDef> Saturday </mat-header-cell>
+      <mat-cell *matCellDef="let element"> {{element.saturday}} </mat-cell>
+    </ng-container>
+
+    <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+    <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+  </mat-table>
