@@ -7,6 +7,6 @@ export function hasRole(allowedRoles: Role[]): Function {
   return () =>
     inject(AuthService).user$.pipe(
       map((user) => Boolean(user && allowedRoles.includes(user.role))),
-      tap((hasRole) => hasRole === false && alert('Access Denied'))
+      tap((hasRole) => hasRole === false && console.log('Access Denied'))
     );
 }

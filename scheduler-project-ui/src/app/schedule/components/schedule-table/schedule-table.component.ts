@@ -24,5 +24,3 @@ export class ScheduleTableComponent implements OnChanges {
   }
 
 }
-
-
