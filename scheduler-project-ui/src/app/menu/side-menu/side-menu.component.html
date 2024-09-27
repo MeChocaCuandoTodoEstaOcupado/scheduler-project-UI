@@ -1,0 +1,26 @@
+<mat-sidenav-container class="container" autosize color="primary" class="container">
+  <mat-sidenav #drawer mode="push" opened="false" color="primary" class="sidenav">
+    <mat-nav-list>
+      <a *showForRoles="['ADMIN', 'STUDENT']" routerLink="/schedule">
+        <mat-icon>calendar_month</mat-icon> schedule
+      </a>
+    </mat-nav-list>
+  </mat-sidenav>
+  <mat-sidenav-content>
+    <button (click)="drawer.toggle()" mat-icon-button style="position: fixed;" *ngIf="auth.isLoggedIn$ | async">
+      <mat-icon fontIcon="menu">menu</mat-icon>
+    </button>
+    <mat-toolbar color="primary">
+      <mat-toolbar-row>
+        <span class="spacer"></span>
+        <mat-icon class="icon" aria-hidden="false" aria-label="Example icon"
+          (click)="auth.logout()">logout</mat-icon>
+        <mat-icon class="icon" aria-hidden="false" aria-label="Example icon">translate</mat-icon>
+      </mat-toolbar-row>
+    </mat-toolbar>
+
+    <div class="content">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>
