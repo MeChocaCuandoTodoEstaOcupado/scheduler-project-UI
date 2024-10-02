@@ -1,11 +1,10 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { ScheduleComponent } from './schedule/schedule/schedule.component';
+import { SidemenuComponent } from './menu/side-menu/side-menu.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, ScheduleComponent],
+  imports: [SidemenuComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })

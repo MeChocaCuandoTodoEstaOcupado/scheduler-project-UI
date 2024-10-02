@@ -1,39 +1,40 @@
 import { Component } from '@angular/core';
-import { ScheduleService } from '../data/schedule.service';
-import { ScheduleTableComponent } from '../ui/schedule-table/schedule-table.component';
-import { Group } from '../../interfaces/group';
+import { ScheduleService } from '../services/schedule.service';
+import { ScheduleTableComponent } from '../components/schedule-table/schedule-table.component';
+import { Group } from '../../common/models/group.interface';
+import { MaterialModule } from '../../material.module';
 
 @Component({
   selector: 'app-schedule',
   standalone: true,
-  imports: [ScheduleTableComponent],
+  imports: [ScheduleTableComponent, MaterialModule],
   templateUrl: './schedule.component.html',
   styleUrl: './schedule.component.css'
 })
 export class ScheduleComponent {
   schedule: any;
   constructor(scheduleService: ScheduleService) {
-    scheduleService.generateRecomendation({"subjects": [1,2,3,4,5]})
-      .subscribe(schdl => {this.formatSchedule(schdl);});
+    scheduleService.generateRecomendation({ "subjects": [1, 2, 3, 4, 5] })
+      .subscribe(schdl => { this.formatSchedule(schdl); });
   }
 
   private formatSchedule(groups: Group[]): void {
-    // TODO nono, this changes when UI for picking options is done.
+    // TODO no no this disgusting, this changes when UI for picking options is done.
     let schedule: DayTable[] = [
-      {hour: '6:45-8:15', monday: '', tuesday: '', wednesday: '', thursday:'', friday: '', saturday:''},
-      {hour: '8:15-9:45', monday: '', tuesday: '', wednesday: '', thursday:'', friday: '', saturday:''},
-      {hour: '9:45-11:15', monday: '', tuesday: '', wednesday: '', thursday:'', friday: '', saturday:''},
-      {hour: '11:15-12:45', monday: '', tuesday: '', wednesday: '', thursday:'', friday: '', saturday:''},
-      {hour: '12:45-14:15', monday: '', tuesday: '', wednesday: '', thursday:'', friday: '', saturday:''},
-      {hour: '14:15-15:45', monday: '', tuesday: '', wednesday: '', thursday:'', friday: '', saturday:''},
-      {hour: '15:45-17:15', monday: '', tuesday: '', wednesday: '', thursday:'', friday: '', saturday:''},
-      {hour: '17:15-18:45', monday: '', tuesday: '', wednesday: '', thursday:'', friday: '', saturday:''},
-      {hour: '18:45-20:15', monday: '', tuesday: '', wednesday: '', thursday:'', friday: '', saturday:''},
-      {hour: '20:15-21:45', monday: '', tuesday: '', wednesday: '', thursday:'', friday: '', saturday:''},
+      { hour: '6:45-8:15', monday: '', tuesday: '', wednesday: '', thursday: '', friday: '', saturday: '' },
+      { hour: '8:15-9:45', monday: '', tuesday: '', wednesday: '', thursday: '', friday: '', saturday: '' },
+      { hour: '9:45-11:15', monday: '', tuesday: '', wednesday: '', thursday: '', friday: '', saturday: '' },
+      { hour: '11:15-12:45', monday: '', tuesday: '', wednesday: '', thursday: '', friday: '', saturday: '' },
+      { hour: '12:45-14:15', monday: '', tuesday: '', wednesday: '', thursday: '', friday: '', saturday: '' },
+      { hour: '14:15-15:45', monday: '', tuesday: '', wednesday: '', thursday: '', friday: '', saturday: '' },
+      { hour: '15:45-17:15', monday: '', tuesday: '', wednesday: '', thursday: '', friday: '', saturday: '' },
+      { hour: '17:15-18:45', monday: '', tuesday: '', wednesday: '', thursday: '', friday: '', saturday: '' },
+      { hour: '18:45-20:15', monday: '', tuesday: '', wednesday: '', thursday: '', friday: '', saturday: '' },
+      { hour: '20:15-21:45', monday: '', tuesday: '', wednesday: '', thursday: '', friday: '', saturday: '' },
     ];
     console.log(groups);
-    for(let group of groups) {
-      for(let period of group.periods) {
+    for (let group of groups) {
+      for (let period of group.periods) {
         let index = -1;
         switch (period.startTime) {
           case '06:45:00':

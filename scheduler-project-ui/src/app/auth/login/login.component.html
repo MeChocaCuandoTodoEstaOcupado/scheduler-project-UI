@@ -1,0 +1,38 @@
+<mat-card class="card">
+  <mat-card-header>
+    <mat-card-title>LOGIN</mat-card-title>
+  </mat-card-header>
+  <form [formGroup]="loginFormGroup" (ngSubmit)="login()">
+    <mat-card-content style="text-align: center;">
+
+      <mat-icon inline="true" style="font-size: 90px;">account_circle</mat-icon>
+      <mat-form-field class="full-width">
+        <input matInput placeholder="Email" name="email" formControlName="email">
+        <mat-hint>Email</mat-hint>
+        <mat-error *ngIf="loginFormGroup.controls.email.hasError('email')">
+          Please enter a valid email address
+        </mat-error>
+        <mat-error *ngIf="loginFormGroup.controls.email.hasError('required')">
+          Email is <strong>required</strong>
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field class="full-width">
+        <input matInput placeholder="Password" name="password" formControlName="password"
+          [type]="pwdHide ? 'password' : 'text'">
+        <mat-hint>password</mat-hint>
+        <button mat-icon-button matSuffix (click)="pwdHide = !pwdHide" type="button">
+          <mat-icon>{{pwdHide ? 'visibility_off' : 'visibility'}}</mat-icon>
+        </button>
+        <mat-error *ngIf="loginFormGroup.controls.password.hasError('required')">
+          Password is <strong>required</strong>
+        </mat-error>
+      </mat-form-field>
+      <mat-card-actions>
+        <button mat-raised-button color="accent" type="button">SignUp</button>
+        <button mat-raised-button color="primary" type="submit"
+          [disabled]="loginFormGroup.invalid || processingRequest">Login</button>
+      </mat-card-actions>
+
+    </mat-card-content>
+  </form>
+</mat-card>
