@@ -19,6 +19,7 @@ import { MatNativeDateModule } from "@angular/material/core"
 import { MatRadioModule } from "@angular/material/radio"
 import { MatCheckboxModule } from "@angular/material/checkbox"
 import { MatDialogModule } from "@angular/material/dialog"
+import { MatStepperModule } from "@angular/material/stepper";
 
 @NgModule({
   exports: [
@@ -41,7 +42,8 @@ import { MatDialogModule } from "@angular/material/dialog"
     MatNativeDateModule,
     MatRadioModule,
     MatCheckboxModule,
-    MatDialogModule
+    MatDialogModule,
+    MatStepperModule,
   ]
 })
 export class MaterialModule { }

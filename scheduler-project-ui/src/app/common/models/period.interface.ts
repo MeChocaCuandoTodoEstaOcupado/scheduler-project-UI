@@ -1,6 +1,7 @@
 import { Group } from "./group.interface";
+import { Hateoas } from "./hateoas.interface";
 
-export interface Period {
+export interface Period extends Hateoas<Period>{
   id: number;
   day: string;
   startTime: string;

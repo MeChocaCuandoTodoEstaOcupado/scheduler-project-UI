@@ -18,9 +18,9 @@ export class ScheduleTableComponent implements OnChanges {
   constructor() {
     this.dataSource = new MatTableDataSource(this.scheduleData);
   }
+
   ngOnChanges(changes: SimpleChanges): void {
     this.dataSource.data = this.scheduleData;
-    console.log(this.dataSource);
   }
 
 }

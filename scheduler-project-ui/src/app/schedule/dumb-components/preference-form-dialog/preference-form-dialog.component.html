@@ -1,0 +1,32 @@
+
+
+<form [formGroup]="preferencesFormGroup">
+<mat-stepper  #stepper>
+  <mat-step >
+    <app-drop-list [items]="offer" (checkButtonSelected)="onCheckBoxUpdate($event)"
+  (radioButtonSelected)="onRadioUpdate($event)"></app-drop-list>
+      <div>
+        <button mat-button matStepperNext type="button">Next</button>
+      </div>
+  </mat-step>
+  <mat-step >
+      <mat-form-field>
+        <mat-label>number of subjects</mat-label>
+        <input type="number" matInput formControlName="numberOfSubjects" placeholder="Max number of subjects"
+               required>
+      </mat-form-field>
+      <mat-divider></mat-divider>
+      <mat-radio-group formControlName="prioritizeIssue">
+        <mat-radio-button value="INTERSECTIONS">INTERSECTIONS</mat-radio-button>
+        <mat-radio-button value="GAPS">GAPS</mat-radio-button>
+      </mat-radio-group>
+      <div>
+        <button mat-button matStepperPrevious type="button">Back</button>
+      </div>
+  </mat-step>
+</mat-stepper>
+<div mat-dialog-actions>
+  <button mat-button (click)="onNoClick()">Cancel</button>
+  <button mat-button [mat-dialog-close]="preferencesFormGroup.value" cdkFocusInitial>Submit</button>
+</div>
+</form>

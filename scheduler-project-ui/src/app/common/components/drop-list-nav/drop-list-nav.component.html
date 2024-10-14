@@ -1,0 +1,5 @@
+<mat-nav-list>
+  @for (item of items; track $index) {
+    <a *routerLink="item.href"><mat-icon>{{item.icon}}</mat-icon></a>
+  }
+</mat-nav-list>
