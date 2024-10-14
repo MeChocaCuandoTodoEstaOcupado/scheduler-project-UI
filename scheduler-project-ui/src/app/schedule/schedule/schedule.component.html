@@ -1,9 +1,9 @@
 <div class="option-buttons">
-  <button mat-raised-button class="margin-element">
+  <button mat-raised-button class="margin-element" (click)="openDialog()" [disabled]="loading">
     <mat-icon fontIcon="build">build</mat-icon>
   </button>
-  <button mat-raised-button class="margin-element">
-    <mat-icon fontIcon="refresh">refresh</mat-icon>
+  <button mat-raised-button class="margin-element" (click)="generateSchedule()" [disabled]="loading">
+    <mat-icon fontIcon="refresh" >refresh</mat-icon>
   </button>
   <button mat-raised-button class="margin-element">
     <mat-icon fontIcon="playlist_add_check">playlist_add_check</mat-icon>

@@ -1,0 +1,44 @@
+<mat-nav-list>
+    @for (item of items; track $index) {
+      @if (instanceOfSelectableList(item)) {
+        <div>
+          <span matListItemTitle>
+            
+            {{item.label}}
+            @if (item.isRadioButton) {
+              <mat-radio-button [checked]="item.checked" 
+                [name]="item.value" [value]="item.value" (change)="radioButtonChange($event)"></mat-radio-button>
+            } @else if(item.isCheckbox) {
+              <mat-checkbox [checked]="item.checked"
+                [name]="item.value" [value]="item.value" (change)="changeCheckboxList($event)"></mat-checkbox>
+            }
+          </span>
+          <span matListItemMeta>
+            
+            @if(item.subItems && item.subItems.length) {
+            <mat-icon (click)="toggleExpand(item)">
+              @if (item.extended) {
+                expand_less
+              } @else {
+                expand_more
+              }
+            </mat-icon>
+            }
+          </span>
+        </div>
+      }
+      @if(item.subItems && item.extended && areChildrenRadioButton(item.subItems)) {
+        <mat-radio-group>
+          <div style="margin-left: 20px;">
+            <app-drop-list [items]="item.subItems" (checkButtonSelected)="getChildCheckbox($event)"
+              (radioButtonSelected)="getChildRadios($event)"></app-drop-list>
+          </div>
+        </mat-radio-group>
+      } @else if (item.subItems && item.extended) {
+        <div style="margin-left: 20px;">
+          <app-drop-list [items]="item.subItems" (checkButtonSelected)="getChildCheckbox($event)"
+            (radioButtonSelected)="getChildRadios($event)"></app-drop-list>
+        </div>
+      }
+    }
+</mat-nav-list>
