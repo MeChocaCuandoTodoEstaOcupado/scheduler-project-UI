@@ -2,11 +2,13 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 import { BehaviorSubject, ignoreElements, map, Observable, tap } from 'rxjs';
-import { LoginCredentials } from '../models';
+import { LoginCredentials, SignUpCredentials } from '../models';
 import { User, UserWithToken } from '../models/user.interface';
+import { environment } from '../../../environments/environment';
 
 const USER_LOCAL_STORAGE_KEY = 'userData';
-const URL = "http://127.0.0.1:8080/auth/login";
+const URL_LOGIN = "/auth/login";
+const URL_SIGNUP = "/auth/sign-up";
 
 @Injectable({
   providedIn: 'root',
@@ -21,7 +23,7 @@ export class AuthService {
   }
 
   login(credentials: LoginCredentials): Observable<never> {
-    return this.httpClient.post<any>(URL, credentials).pipe(
+    return this.httpClient.post<any>(environment.apiUrl+URL_LOGIN, credentials).pipe(
       tap((userToken) => {
         this.saveTokenToLocalStore(userToken.token)
       }),
@@ -29,6 +31,10 @@ export class AuthService {
       tap(() => this.redirectByRole()),
       ignoreElements()
     );
+  }
+
+  signUp(credentials: SignUpCredentials): Observable<any> {
+    return this.httpClient.post<any>(environment.apiUrl+URL_SIGNUP, credentials).pipe();
   }
 
   logout(): void {
@@ -47,7 +53,7 @@ export class AuthService {
 
   private decodeToken(userToken: string): UserWithToken {
     const userInfo = JSON.parse(window.atob(userToken.split('.')[1]));
-    return { email: userInfo.e, role: userInfo.au[0] , token: userToken };
+    return { email: userInfo.e, role: userInfo.au[0].substring(5) , token: userToken };
   }
 
   private loadUserFromLocalStorage(): void {

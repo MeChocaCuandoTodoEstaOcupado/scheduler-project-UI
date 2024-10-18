@@ -7,12 +7,13 @@ import { AuthService } from '../services/auth.service';
 import { LoginCredentials } from '../models';
 import { catchError, EMPTY, finalize } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
+import { RouterLink } from '@angular/router';
 
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule, MatCardModule, MaterialModule, ReactiveFormsModule],
+  imports: [RouterLink, CommonModule, MatCardModule, MaterialModule, ReactiveFormsModule],
   templateUrl: './login.component.html',
   styleUrl: './login.component.css'
 })
