@@ -27,8 +27,11 @@
           Password is <strong>required</strong>
         </mat-error>
       </mat-form-field>
+      <mat-error *ngIf="loginFormGroup.hasError('invalidCredentials')">
+        Invalid credentials
+      </mat-error>
       <mat-card-actions>
-        <button mat-raised-button color="accent" type="button">SignUp</button>
+        <a mat-raised-button color="accent" type="button" routerLink="/auth/sign-up">SignUp</a>
         <button mat-raised-button color="primary" type="submit"
           [disabled]="loginFormGroup.invalid || processingRequest">Login</button>
       </mat-card-actions>
