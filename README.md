@@ -1,5 +1,9 @@
 # SchedulerProjectUi
 
+This is a system to help generate schedule for students to avoid classes times crossing or having empty periods between, and manage school/college group classes schedule offers
+
+This repository contains the UI client implementation
+
 This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.1.2.
 
 ## Development server
